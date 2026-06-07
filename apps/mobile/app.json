@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "StreamDesck",
+    "slug": "streamdesck",
+    "scheme": "streamdesck",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0E14",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#0B0E14",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "StreamDesck busca tu PC en la red WiFi local para conectarse.",
+        "NSCameraUsageDescription": "StreamDesck usa la cámara para escanear el código QR de emparejamiento."
+      }
+    },
+    "android": {
+      "package": "com.streamdesck.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B0E14"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "StreamDesck usa tus fotos para personalizar los iconos de los botones."
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+/* StreamDesck — global styles & design tokens (dark theme default) */
+:root {
+  /* surfaces */
+  --bg: #0B0E14;
+  --surface: #151A23;
+  --surface-elev: #1E2530;
+  --overlay: rgba(0,0,0,0.60);
+  /* brand / states */
+  --primary: #4C8DFF;
+  --primary-pressed: #3B72D9;
+  --accent: #22D3A8;
+  --success: #34D399;
+  --recording: #FF4D4F;
+  --recording-badge: #C81E1E;
+  --state-live: #A855F7;
+  --warning: #FBBF24;
+  --error: #F87171;
+  --info: #60A5FA;
+  /* text */
+  --text-high: #F5F7FA;
+  --text-medium: #A7B0BE;
+  --text-disabled: #5B6472;
+  /* borders */
+  --border-default: #2A323F;
+  --border-strong: #3A4456;
+  --border-focus: #4C8DFF;
+  /* category */
+  --cat-hotkey: #A78BFA;
+  --cat-launch: #38BDF8;
+  --cat-obs: #FB7185;
+  --cat-media: #34D399;
+  /* radii */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-full: 9999px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #07090d;
+  color: var(--text-high);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+
+/* ---- type styles (sp ≈ px here) ---- */
+.t-display { font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.5px; }
+.t-h1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.3px; }
+.t-h2 { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.2px; }
+.t-title { font-size: 17px; line-height: 24px; font-weight: 600; }
+.t-body { font-size: 15px; line-height: 22px; font-weight: 400; }
+.t-body-strong { font-size: 15px; line-height: 22px; font-weight: 600; }
+.t-label { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.1px; }
+.t-caption { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.3px; }
+.t-badge { font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.4px; }
+
+/* ---- keyframes ---- */
+@keyframes sd-pulse-rec {
+  0%, 100% { border-color: var(--recording); box-shadow: 0 0 0 1px rgba(255,77,79,0.0), 0 0 18px rgba(255,77,79,0.32); }
+  50% { border-color: rgba(255,77,79,0.40); box-shadow: 0 0 0 1px rgba(255,77,79,0.0), 0 0 6px rgba(255,77,79,0.12); }
+}
+@keyframes sd-rec-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes sd-shake {
+  0%,100% { transform: translateX(0); } 20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); }
+}
+@keyframes sd-jiggle {
+  0% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } 100% { transform: rotate(-2deg); }
+}
+@keyframes sd-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes sd-spin { to { transform: rotate(360deg); } }
+@keyframes sd-success-flash {
+  0% { border-color: var(--success); box-shadow: 0 0 0 2px rgba(52,211,153,0.35); }
+  100% { border-color: var(--border-default); box-shadow: none; }
+}
+@keyframes sd-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sd-sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes sd-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sd-pop-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes sd-radar { 0% { transform: scale(0.4); opacity: 0.7; } 100% { transform: scale(2.2); opacity: 0; } }
+
+/* deck button motion classes */
+.sd-rec { animation: sd-pulse-rec 1200ms ease-in-out infinite; }
+.sd-shake { animation: sd-shake 300ms ease-in-out; }
+.sd-jiggle { animation: sd-jiggle 280ms ease-in-out infinite; }
+.sd-flash { animation: sd-success-flash 320ms ease-out forwards; }
+
+.sd-skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, #1c232f 37%, var(--surface) 63%);
+  background-size: 200% 100%;
+  animation: sd-shimmer 1200ms ease-in-out infinite;
+}
+.sd-spin { animation: sd-spin 800ms linear infinite; }
+
+button.sd-reset { font: inherit; color: inherit; background: none; border: none; padding: 0; margin: 0; cursor: pointer; }
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-rec { animation: none !important; border-color: var(--recording) !important; }
+  .sd-jiggle { animation: none !important; }
+  .sd-skeleton { animation: none !important; opacity: 0.6; }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@streamdesck/protocol",
+  "version": "0.1.0",
+  "description": "Tipos y esquema de mensajes compartidos entre el móvil y el servidor.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  }
+}

@@ -1,0 +1,38 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+dist-export/
+build/
+out/
+*.tsbuildinfo
+
+# Expo / React Native
+.expo/
+.expo-shared/
+*.orig.*
+web-build/
+
+# Proyectos nativos generados por expo prebuild
+apps/mobile/android/
+apps/mobile/ios/
+
+# Artefactos de distribución
+dist/
+
+# Electron
+apps/desktop/release/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

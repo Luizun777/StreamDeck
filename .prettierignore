@@ -1,0 +1,10 @@
+node_modules/
+**/dist/
+**/dist-export/
+**/build/
+**/.expo/
+**/out/
+apps/desktop/release/
+docs/design/
+.claude/
+*.md

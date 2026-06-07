@@ -1,0 +1,20 @@
+{
+  "name": "@streamdesck/transport",
+  "version": "0.1.0",
+  "description": "Interfaz de transporte intercambiable (WiFi ahora, BLE en Fase 2).",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  },
+  "dependencies": {
+    "@streamdesck/protocol": "0.1.0"
+  }
+}
