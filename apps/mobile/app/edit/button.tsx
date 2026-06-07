@@ -81,6 +81,19 @@ const MOD_LABEL: Record<string, string> = {
   shift: "Shift",
   meta: "Win",
 };
+/** Chips de acceso rápido: flechas + teclas especiales comunes. */
+const QUICK_KEYS: { key: string; label: string }[] = [
+  { key: "arrowleft", label: "←" },
+  { key: "arrowup", label: "↑" },
+  { key: "arrowdown", label: "↓" },
+  { key: "arrowright", label: "→" },
+  { key: "enter", label: "↵" },
+  { key: "escape", label: "Esc" },
+  { key: "tab", label: "Tab" },
+  { key: "delete", label: "Del" },
+  { key: "backspace", label: "⌫" },
+  { key: "space", label: "Esp" },
+];
 const KEY_ALIASES: Record<string, string> = {
   ctrl: "control",
   ctl: "control",
@@ -95,16 +108,36 @@ const KEY_ALIASES: Record<string, string> = {
   shift: "shift",
   return: "enter",
   esc: "escape",
+  del: "delete",
+  bksp: "backspace",
+  bs: "backspace",
+  left: "arrowleft",
+  right: "arrowright",
+  up: "arrowup",
+  down: "arrowdown",
+  arrowleft: "arrowleft",
+  arrowright: "arrowright",
+  arrowup: "arrowup",
+  arrowdown: "arrowdown",
 };
 /** Normaliza un token de tecla a su nombre canónico (en minúsculas). */
 function normKey(raw: string): string {
   const t = raw.trim().toLowerCase();
   return KEY_ALIASES[t] ?? t;
 }
-/** Etiqueta legible de una tecla (Ctrl, Alt, F5, C, Espacio…). */
+/** Etiqueta legible de una tecla (Ctrl, ←, F5, C, Esp…). */
 function keyLabel(token: string): string {
   if (MOD_LABEL[token]) return MOD_LABEL[token];
-  if (token === "space") return "Espacio";
+  if (token === "arrowleft") return "←";
+  if (token === "arrowright") return "→";
+  if (token === "arrowup") return "↑";
+  if (token === "arrowdown") return "↓";
+  if (token === "enter") return "↵";
+  if (token === "escape") return "Esc";
+  if (token === "tab") return "Tab";
+  if (token === "delete") return "Del";
+  if (token === "backspace") return "⌫";
+  if (token === "space") return "Esp";
   if (token.length === 1) return token.toUpperCase();
   if (/^f\d{1,2}$/.test(token)) return token.toUpperCase();
   return token.charAt(0).toUpperCase() + token.slice(1);
@@ -517,13 +550,13 @@ function HotkeyField({ keys, onChange }: { keys: string[]; onChange: (keys: stri
     setPending(pend);
     emit(ordered, pend);
   }
-  function toggleMod(mod: string) {
-    if (committed.includes(mod))
+  function toggleKey(key: string) {
+    if (committed.includes(key))
       setBoth(
-        committed.filter((k) => k !== mod),
+        committed.filter((k) => k !== key),
         pending,
       );
-    else setBoth([...committed, mod], pending);
+    else setBoth([...committed, key], pending);
   }
   function onChangeText(t: string) {
     if (/[+,\s]/.test(t)) {
@@ -623,7 +656,7 @@ function HotkeyField({ keys, onChange }: { keys: string[]; onChange: (keys: stri
           return (
             <Pressable
               key={m}
-              onPress={() => toggleMod(m)}
+              onPress={() => toggleKey(m)}
               style={{
                 paddingHorizontal: spacing.s4,
                 paddingVertical: spacing.s2,
@@ -645,8 +678,40 @@ function HotkeyField({ keys, onChange }: { keys: string[]; onChange: (keys: stri
           );
         })}
       </View>
+
+      {/* Chips de flechas + teclas especiales (toggle) */}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.s2 }}>
+        {QUICK_KEYS.map(({ key, label: qLabel }) => {
+          const active = committed.includes(key);
+          return (
+            <Pressable
+              key={key}
+              onPress={() => toggleKey(key)}
+              style={{
+                paddingHorizontal: spacing.s3,
+                paddingVertical: spacing.s2,
+                borderRadius: radii.full,
+                backgroundColor: active ? theme.colors.category.hotkey : theme.colors.bg.surface,
+                borderWidth: 1,
+                borderColor: active ? theme.colors.category.hotkey : theme.colors.border.default,
+              }}
+            >
+              <Text
+                style={{
+                  ...typography.label,
+                  color: active ? "#FFFFFF" : theme.colors.text.medium,
+                }}
+              >
+                {qLabel}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
       <Text style={{ ...typography.caption, color: theme.colors.text.disabled }}>
-        Toca un modificador y escribe la tecla (ej. Ctrl + C). Toca un tag para quitarlo.
+        Toca modificadores o flechas, o escribe una tecla (ej. Ctrl + ←). Toca un tag para
+        quitarlo.
       </Text>
     </View>
   );
